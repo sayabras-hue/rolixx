@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ROBY DEVELOPER SYSTEM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{
+  margin:0;background:#050b12;color:#00aaff;
+  display:flex;justify-content:center;align-items:center;min-height:100vh;
+}
+.panel{
+  width:100%;max-width:430px;
+  border:2px solid #00aaff;padding:20px;
+  box-shadow:0 0 20px #00aaff;background:#020b12;border-radius:10px;
+}
+.hidden{display:none}
+h2,h3{text-align:center}
+input,button{
+  width:100%;padding:12px;margin:8px 0;border-radius:6px;
+  border:1px solid #00aaff;background:black;color:#00aaff;
+}
+button{background:#00aaff;color:black;font-weight:bold;cursor:pointer}
+button.alt{background:black;color:#00aaff}
+.box{border:1px solid #00aaff;padding:10px;margin-top:10px;font-size:14px}
+#map{width:100%;height:260px;margin-top:10px;border:1px solid #00aaff}
+#countdown{font-size:22px;color:red;text-align:center;margin-top:10px;font-weight:bold}
+.profile{border:1px solid #00aaff;padding:10px;margin-top:10px;font-size:14px}
+.blur{background:#000;color:#000;padding:0 6px}
+.finalChoice button{margin-top:10px}
+.warning{color:#ff4444;font-weight:bold;text-align:center}
+.small{font-size:12px;opacity:.7;text-align:center}
+
+/* SEIZED MODE */
+.seized{
+  background:black !important;
+  color:red !important;
+}
+.seized .panel{
+  border-color:red;
+  box-shadow:0 0 30px red;
+}
+.marquee{
+  width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  border-top:1px solid red;
+  border-bottom:1px solid red;
+  margin-top:15px;
+  padding:10px 0;
+  color:red;
+  font-weight:bold;
+}
+.marquee span{
+  display:inline-block;
+  padding-left:100%;
+  animation: scroll 25s linear infinite;
+}
+@keyframes scroll{
+  from{transform:translateX(0);}
+  to{transform:translateX(-100%);}
+}
+
+.glitch{
+  animation: glitch 0.2s infinite;
+}
+@keyframes glitch{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(2px,-2px)}
+  50%{transform:translate(-2px,2px)}
+  75%{transform:translate(2px,2px)}
+  100%{transform:translate(0,0)}
+}
+</style>
+</head>
+<body>
+
+<!-- Sounds -->
+<audio id="s1" src="https://www.myinstants.com/media/sounds/female-scream.mp3"></audio>
+<audio id="s2" src="https://www.myinstants.com/media/sounds/siren.mp3"></audio>
+<audio id="s3" src="https://www.myinstants.com/media/sounds/glitch.mp3"></audio>
+
+<!-- GATE -->
+<div id="gateBox" class="panel">
+  <h3>🔒 ACCESS VERIFICATION</h3>
+  <div class="box">
+    ✅ WAJIB:<br>
+    1. Follow Instagram & TikTok<br>
+    2. Screenshot bukti follow<br>
+    3. Kirim ke WhatsApp Admin<br><br>
+    📸 IG & TikTok: <b>@rolixalpenliebe</b><br>
+    💬 WhatsApp: <b>085784439578</b>
+  </div>
+  <button onclick="window.open('https://instagram.com/rolixalpenliebe','_blank')">📸 BUKA INSTAGRAM</button>
+  <button onclick="window.open('https://www.tiktok.com/@rolixalpenliebe','_blank')">🎵 BUKA TIKTOK</button>
+  <button onclick="window.open('https://wa.me/6285784439578','_blank')">💬 CHAT WHATSAPP</button>
+  <button onclick="confirmGate()">✅ SAYA SUDAH KIRIM BUKTI</button>
+  <div class="small">⚠️ Akses diberikan manual oleh admin</div>
+</div>
+
+<!-- APP -->
+<div id="app" class="panel hidden">
+  <h3>📡 PHONE TRACKING SYSTEM</h3>
+  <p class="warning">⚠️ SISTEM INI ILEGAL JANGAN DIBOCORKAN</p>
+
+  <input id="target" placeholder="Masukkan nomor target">
+  <button onclick="start()">MULAI PROSES</button>
+
+  <div id="stepBox" class="box hidden"></div>
+  <div id="countdown" class="hidden"></div>
+
+  <div id="map" class="hidden"></div>
+  <div id="profileBox" class="profile hidden"></div>
+
+  <div id="finalBox" class="hidden">
+    <h3>⚠️ PERINGATAN AKHIR</h3>
+    <p>Kamu punya 3 pilihan:</p>
+    <div class="finalChoice">
+      <button onclick="stopAccess()">❌ STOP MELANJUTKAN AKSES</button>
+      <button onclick="exitSite()">🚪 KELUAR & HIDUP DAMAI TANPA ANCAMAN</button>
+      <button onclick="continueRisk()" style="background:#ff3333;color:white;">
+        ☠️ LANJUTKAN & TERIMA RESIKONYA
+      </button>
+      <p class="small">minta akses penuh langsung izin ke admin, jangan berbuat kejahatan bijaklah menggunakan internet by @robyhacklix.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SEIZED SCREEN -->
+<div id="seizedBox" class="panel hidden">
+  <h2 class="glitch">⚠️ SYSTEM SEIZED ⚠️</h2>
+  <p style="color:red;text-align:center;font-weight:bold;">
+    SISTEM TELAH DISITA OLEH OTORITAS
+  </p>
+  <div class="marquee">
+    <span>
+      HIDUP ADALAH KEBEBASAN, HIDUPLAH TIDAK MAU DI ATUR TAPI TAU ATURAN, DATA ANDA SANGAT PENTING BIJAKLAH MENGGUNAKAN INTERNET, DAN HIDUPLAH SECARA BEBAS LAKUKAN YANG ANDA SUKAI, TAPI HAL YANG TERPENTING JANGAN LUPA DENGAN TUHAN
+    </span>
+  </div>
+</div>
+
+<script>
+/* ===== GATE ===== */
+function confirmGate(){
+  gateBox.classList.add("hidden");
+  app.classList.remove("hidden");
+}
+
+/* ===== MAP ===== */
+let map, marker, polyline, dangerZone;
+let path = [];
+let moveInterval;
+let signalInterval;
+let signalLost = false;
+
+function initMap(){
+  map = L.map('map').setView([-7.2756,112.6426], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  marker = L.marker([-7.2575,112.7521]).addTo(map);
+  polyline = L.polyline([], {color:'lime'}).addTo(map);
+  dangerZone = L.circle([-7.3,112.7], {radius:40000,color:'red',fillColor:'#f03',fillOpacity:0.2}).addTo(map);
+}
+
+/* ===== SOUND ===== */
+const sounds = [s1, s2, s3];
+function randomSound(){
+  if(Math.random() > 0.6){
+    let s = sounds[Math.floor(Math.random()*sounds.length)];
+    s.currentTime = 0; s.play();
+  }
+}
+
+/* ===== SIGNAL LOSS SIM ===== */
+function startSignal(){
+  signalInterval = setInterval(()=>{
+    if(Math.random() > 0.7){
+      signalLost = true;
+      stepBox.innerHTML = "⚠️ SINYAL HILANG... MENYAMBUNG ULANG...";
+      mapDiv.style.filter = "grayscale(1) blur(2px)";
+      setTimeout(()=>{
+        signalLost = false;
+        mapDiv.style.filter = "none";
+      }, 2000);
+    }
+  }, 5000);
+}
+
+/* ===== MOVE ===== */
+function startLiveMove(){
+  moveInterval = setInterval(()=>{
+    if(signalLost) return;
+    let lat = -7.8 + Math.random()*1.2;
+    let lng = 111.8 + Math.random()*1.5;
+    let pos = [lat,lng];
+    marker.setLatLng(pos);
+    map.panTo(pos);
+    path.push(pos);
+    polyline.setLatLngs(path);
+  }, 1200);
+}
+
+/* ===== STEPS ===== */
+const steps = [
+  "Menghubungkan jaringan regional...",
+  "Menyambung node Surabaya...",
+  "Menyisir area Madura...",
+  "Menganalisa pergerakan target...",
+  "Mengunci kemungkinan lokasi...",
+  "Menyusun profil target..."
+];
+let stepIndex = 0;
+const mapDiv = document.getElementById("map");
+
+function start(){
+  if(!target.value) return alert("Masukkan target!");
+  stepIndex = 0;
+  stepBox.classList.remove("hidden");
+  mapDiv.classList.remove("hidden");
+  initMap();
+  startLiveMove();
+  startSignal();
+  nextStep();
+}
+
+function nextStep(){
+  if(stepIndex < steps.length){
+    stepBox.innerHTML = "▶️ " + steps[stepIndex];
+    randomSound();
+    startCountdown(()=>{
+      stepIndex++;
+      if(stepIndex >= steps.length){
+        showProfile();
+      } else {
+        nextStep();
+      }
+    });
+  }
+}
+
+function startCountdown(done){
+  let cd = 5;
+  countdown.classList.remove("hidden");
+  countdown.innerText = "SYSTEM LOCKDOWN: " + cd;
+  let it = setInterval(()=>{
+    cd--;
+    countdown.innerText = "SYSTEM LOCKDOWN: " + cd;
+    if(cd <= 0){
+      clearInterval(it);
+      countdown.classList.add("hidden");
+      done();
+    }
+  },1000);
+}
+
+/* ===== PROFILE ===== */
+function showProfile(){
+  clearInterval(moveInterval);
+  stepBox.innerHTML = "✅ TARGET TERDETEKSI (DATA SEDANG MENEMBAK SISTEM TARGET)";
+  profileBox.classList.remove("hidden");
+  profileBox.innerHTML = `
+  <b>👤 PROFIL TARGET (DISENSOR)</b><br><br>
+  Nama: <span class="blur">******</span><br>
+  Nomor: <span class="blur">************</span><br>
+  Lokasi Terakhir: Madura Sampang<br>
+  Status: AKTIF<br>
+  <i>⚠️ Data ini sengaja di sensor oleh admin server roby demi keamanan target</i>
+  `;
+  setTimeout(()=>{ finalBox.classList.remove("hidden"); }, 2000);
+}
+
+/* ===== FINAL ===== */
+function stopAccess(){ location.reload(); }
+function exitSite(){ window.location.href="about:blank"; }
+
+function continueRisk(){
+  // SEIZED MODE
+  document.body.classList.add("seized");
+  app.classList.add("hidden");
+  seizedBox.classList.remove("hidden");
+  seizedBox.classList.add("glitch");
+  sounds[2].play();
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
